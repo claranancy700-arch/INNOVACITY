@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 54" role="img" aria-labelledby="title desc">
+  <title id="title">INNOVACITY</title>
+  <desc id="desc">INNOVACITY wordmark with a connected square symbol</desc>
+  <g fill="none" stroke="#E9713C" stroke-width="4">
+    <path d="M4 7h38v40H4z"/>
+    <path d="M15 17h16M15 27h16M15 37h10"/>
+  </g>
+  <text x="50" y="40" font-family="Arial black" font-size="36" fill="#000000" font-weight="750">INNOVA</text> 
+  <text x="204" y="40" font-family="Arial black" font-size="36" fill="#E9713C" font-weight="750">CITY</text>
+</svg>
