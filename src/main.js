@@ -1,7 +1,8 @@
 import './style.css'
 
 document.querySelector('#app').innerHTML = `
-  <header class="site-header"><a class="wordmark" href="#top" aria-label="INNOVACITY home"><img src="/innovacity-logo.svg" alt="INNOVACITY"></a><nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#platform">Platform</a><a href="#approach">Approach</a></nav><a class="header-link" href="mailto:hello@innovacity.ng">Talk to us <span>↗</span></a></header>
+  <header class="site-header"><a class="wordmark" href="#top" aria-label="INNOVACITY home"><img src="/innovacity-logo.svg" alt="INNOVACITY"></a><nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#platform">Platform</a><a href="#approach">Approach</a></nav><button class="header-link" type="button" data-contact-open>Talk to us <span>↗</span></button></header>
+  <dialog class="contact-modal" data-contact-modal aria-labelledby="contact-title"><button class="modal-close" type="button" data-contact-close aria-label="Close contact dialog">×</button><p class="section-kicker">LET'S CONNECT</p><h2 id="contact-title">Build the next chapter with us.</h2><p>Choose the channel that works best for you.</p><div class="modal-actions"><a class="modal-action whatsapp-action" href="https://wa.me/2347030153056?text=Hello%20INNOVACITY%2C%20I%27d%20like%20to%20connect." target="_blank" rel="noreferrer"><span class="action-icon whatsapp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#fff" d="M23.2 8.7A10.1 10.1 0 0 0 16 5.8c-5.6 0-10.2 4.6-10.2 10.2 0 1.8.5 3.5 1.3 5L5.7 26.3l5.4-1.4a10.2 10.2 0 0 0 4.9 1.3h.1c5.6 0 10.2-4.6 10.2-10.2 0-2.7-1.1-5.3-3.1-7.3Zm-7.2 15.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3a8.5 8.5 0 1 1 7.1 4Zm4.7-6.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2l-.9 1.1c-.2.2-.3.3-.6.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.4.3-.4.8-1.3.1-.2.1-.4 0-.6l-.7-1.8c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.4-.3-.7-.5Z"/></svg></span><span><strong>WhatsApp</strong><small>+234 703 015 3056</small></span><span>↗</span></a><a class="modal-action email-action" href="mailto:innovacity@gmail.com"><span class="action-icon">@</span><span><strong>Email</strong><small>innovacity@gmail.com</small></span><span>↗</span></a></div></dialog>
   <main id="top">
     <section class="hero" aria-labelledby="hero-title"><div class="hero-copy reveal"><h1 id="hero-title">The operating layer for <em>Nigeria's</em> next chapter.</h1><p class="hero-intro">INNOVACITY is building the digital infrastructure that makes essential information discoverable, secure, and useful, from the classroom to public institution.</p><div class="hero-actions"><a class="button button-primary" href="#platform">Explore our platform <span>↓</span></a><a class="text-link" href="#mission">Why INNOVACITY <span>↗</span></a></div></div><div class="hero-note">Scroll to see<br>what's possible <span>↓</span></div></section>
     <section class="ticker" aria-label="Our focus areas"><span>One country</span><b>✳</b><span>Many systems</span><b>✳</b><span>One connected future</span><b>✳</b><span>Built for everyone</span></section>
@@ -11,3 +12,13 @@ document.querySelector('#app').innerHTML = `
     <section class="contact section-shell"><div><div class="section-kicker">03 / MAKE THE NEXT MOVE</div><h2>Let's build what<br><em>comes next.</em></h2></div><a class="button button-light" href="mailto:hello@innovacity.ng">hello@innovacity.ng <span>↗</span></a></section>
   </main><footer><a class="wordmark" href="#top"><img src="/innovacity-logo.svg" alt="INNOVACITY"></a><p>Digital infrastructure for a connected Nigeria.</p><span>© 2026 INNOVACITY</span></footer>
 `
+
+const contactModal = document.querySelector('[data-contact-modal]')
+const openContactButtons = document.querySelectorAll('[data-contact-open]')
+const closeContactButton = document.querySelector('[data-contact-close]')
+
+openContactButtons.forEach((button) => button.addEventListener('click', () => contactModal.showModal()))
+closeContactButton.addEventListener('click', () => contactModal.close())
+contactModal.addEventListener('click', (event) => {
+  if (event.target === contactModal) contactModal.close()
+})
